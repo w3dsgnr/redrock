@@ -1,0 +1,16 @@
+{
+  "name": "redrock-release-candidate",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "26.x"
+  },
+  "scripts": {
+    "start": "node server/local.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "altcha-lib": "1.4.1",
+    "pg": "8.23.1"
+  }
+}

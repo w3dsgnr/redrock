@@ -1,0 +1,174 @@
+/* The same glass bar sits above the landing page and the three notices. */
+:root {
+  --glass-fill: linear-gradient(153deg, #181818 0%, #101010 56%, #0c0c0c 100%);
+  --glass-edge: linear-gradient(145deg, #575757 0%, #262626 30%, #131313 57%, #414141 100%);
+  --bar-x: clamp(10px, 1.6vw, 32px);
+  --bar-y: calc(clamp(12px, 1.65vw, 32px) + env(safe-area-inset-top, 0px));
+  --bar-height: clamp(54px, 4.12vw, 76px);
+  --bar-gap: calc(var(--bar-height) + var(--bar-y) + 14px);
+}
+.glass {
+  border: 1px solid transparent;
+  background: var(--glass-fill) padding-box, var(--glass-edge) border-box;
+  border-radius: 999px;
+}
+
+.site-header {
+  position:fixed;
+  z-index:8;
+  inset:var(--bar-y) var(--bar-x) auto;
+  color:#e6e6e6;
+}
+.site-header .header-inner {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  height:var(--bar-height);
+  align-items:center;
+  width:100%;
+  gap:0;
+  padding:0 clamp(7px,.68vw,14px);
+}
+/* With a black backdrop this blends back to the chip's #181818 / #101010 /
+   #0c0c0c. The gradient border stays on the rim, away from the clear centre. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) and ((mask-composite:exclude) or (-webkit-mask-composite:xor)) {
+  @media (forced-colors:none) and (prefers-contrast:no-preference) {
+    .site-header .header-inner {
+      position:relative;
+      background:linear-gradient(153deg,rgba(60,60,60,.4),rgba(40,40,40,.4) 56%,rgba(30,30,30,.4)) padding-box;
+      -webkit-backdrop-filter:blur(20px) saturate(1.16) brightness(.66);
+      backdrop-filter:blur(20px) saturate(1.16) brightness(.66);
+    }
+    .site-header .header-inner::before {
+      content:"";
+      position:absolute;
+      inset:-1px;
+      padding:1px;
+      border-radius:inherit;
+      pointer-events:none;
+      background:var(--glass-edge);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor;
+      mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      mask-composite:exclude;
+    }
+  }
+}
+@media (prefers-reduced-transparency:reduce) {
+  .site-header .header-inner {
+    background:var(--glass-fill) padding-box,var(--glass-edge) border-box;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+  .site-header .header-inner::before {content:none}
+}
+.site-header .brand {
+  grid-area:1/2;
+  justify-self:center;
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:inherit;
+  font-size:clamp(21px,1.7vw,32px);
+  letter-spacing:-.065em;
+  line-height:1.1;
+  text-decoration:none;
+  -webkit-text-stroke:.033em;
+}
+.bar-brief {
+  grid-area:1/3;
+  justify-self:end;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding-inline:1.04em;
+  height:70%;
+  min-height:36px;
+  border-radius:100px;
+  background:#f7f7f7;
+  color:#111;
+  text-decoration:none;
+  white-space:nowrap;
+  font-size:clamp(14px,1.06vw,19px);
+  letter-spacing:-.035em;
+  -webkit-text-stroke:.012em;
+  transition:background-color .18s ease;
+}
+.bar-brief:hover {color:#000;background:white}
+.bar-back,.mobile-menu {grid-area:1/1;justify-self:start}
+.bar-back,.mobile-menu summary {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  cursor:pointer;
+  border-radius:50%;
+  color:inherit;
+  text-decoration:none;
+  list-style:none;
+  font-size:21px;
+}
+.menu-icon {
+  display:block;
+  width:20px;
+  height:8px;
+  border-block:1.5px solid currentColor;
+}
+.mobile-menu[open] .menu-icon {
+  width:16px;
+  height:16px;
+  border:0;
+  background:linear-gradient(45deg,transparent 45%,currentColor 46% 54%,transparent 55%),
+             linear-gradient(135deg,transparent 45%,currentColor 46% 54%,transparent 55%);
+}
+.mobile-menu nav {
+  position:absolute;
+  inset:calc(100% + 8px) auto auto 0;
+  display:grid;
+  width:min(288px,100%);
+  max-height:calc(100dvh - var(--bar-gap) - 20px);
+  overflow-y:auto;
+  padding:7px 16px;
+  background:#111111fa;
+  border:1px solid #ffffff24;
+  border-radius:22px;
+  box-shadow:0 18px 42px #0006;
+}
+.mobile-menu nav :is(a,button) {
+  border:0;
+  display:flex;
+  align-items:center;
+  min-height:46px;
+  color:inherit;
+  text-align:left;
+  font:inherit;
+  background:none;
+  cursor:pointer;
+  text-decoration:none;
+  padding:0 5px;
+  outline-offset:-2px;
+}
+.mobile-menu nav :is(a,button) + :is(a,button) {border-top:1px solid #ffffff19}
+.mobile-menu nav .mist-switch {font-size:14px;color:#ccc}
+.mobile-menu nav .mist-switch[hidden] {display:none}
+.site-header :focus-visible {outline:2px solid white;outline-offset:2px}
+@media(hover:hover) and (pointer:fine) {
+  .bar-back:hover,.mobile-menu summary:hover {background:#ffffff10}
+  .mobile-menu nav :is(a,button):hover {color:#ddd}
+}
+@media(max-width:640px) {
+  .site-header .header-inner {grid-template-columns:44px auto minmax(0,1fr)}
+  .site-header .brand {justify-self:start;margin-left:2px;font-size:19px}
+  .bar-brief {font-size:13px;padding-inline:12px}
+  .menu-icon {width:18px}
+}
+@media(max-width:375px) {
+  .bar-brief {font-size:12px;padding-inline:10px}
+  .site-header .brand {font-size:17px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .bar-brief {transition:none}
+  .mobile-menu nav .mist-switch {display:none}
+}
+@media(forced-colors:active) {
+  .glass,.bar-brief {border:1px solid ButtonText}
+}

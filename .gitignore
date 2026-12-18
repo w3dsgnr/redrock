@@ -1,0 +1,10 @@
+node_modules/
+.vercel/
+.env*
+__pycache__/
+*.py[cod]
+.DS_Store
+
+/public/assets/nocturne-prism/frames/
+/public/assets/nocturne-prism/manifest.json
+/public/assets/nocturne-prism/mesh.js
